@@ -133,7 +133,7 @@ Everything is in [`index.html`](index.html) (the page and its libraries) and
   `v1.15.1` (MIT) powers the **Format** toggle. Both are embedded inline
   (minified, with their license banners retained), so highlighting and
   beautifying work with **no network dependencies** and fully offline. The only
-  external request is the analytics script on the hosted site (see
+  external requests are for analytics, on the hosted site (see
   [Privacy](#privacy)).
 
 ## Privacy
@@ -143,8 +143,10 @@ anywhere, and your content is never sent to any server.
 
 The hosted site at **html-viewer.us** uses a self-hosted
 [Plausible](https://plausible.io/) instance for **privacy-friendly, cookieless**
-page analytics: aggregate visit counts only — no personal data, no cross-site
-tracking, no advertising. Plausible automatically ignores `localhost` and
+page analytics — no personal data, no cross-site tracking, no advertising. For
+each visit it gets the page's address without your file's name, the name of the
+site you came from, how long you read, and how far you scrolled. It never gets
+your file's name, anything in the file, or the links you click. Plausible automatically ignores `localhost` and
 `file://`, so a downloaded local copy reports nothing.
 
 The only thing stored on your device is your chosen background color (a cookie,
