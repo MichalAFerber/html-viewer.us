@@ -162,7 +162,8 @@ Bundled inline (each retains its own license; banners kept in `index.html`):
 Other external components:
 
 - **File-type icon** — the HTML5 shield favicon/header icon is from
-  [vscode-icons](https://github.com/vscode-icons/vscode-icons) (MIT).
+  [vscode-icons](https://github.com/vscode-icons/vscode-icons); the HTML5 logo
+  is by the [W3C](https://www.w3.org/html/logo/) (CC BY 3.0).
 - **JetBrains Mono** — heading/wordmark display font, subset in `fonts/`, from
   [JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) (SIL OFL-1.1).
 - **Analytics** — the hosted site uses [Plausible](https://plausible.io/)
@@ -173,5 +174,5 @@ Other external components:
 [MIT](LICENSE) © 2026 Michal Ferber, aka **TechGuyWithABeard**.
 
 Bundled third-party components retain their own licenses (highlight.js:
-BSD-3-Clause; js-beautify: MIT; vscode-icons: MIT) — see [`LICENSE`](LICENSE)
+BSD-3-Clause; js-beautify: MIT; HTML5 logo: CC BY 3.0) — see [`LICENSE`](LICENSE)
 and [Credits](#credits) for details.
