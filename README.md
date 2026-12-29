@@ -7,9 +7,10 @@ and template/server files (Vue, Svelte, Astro, PHP, ERB, Twig, …) — open
 straight into the highlighted source. It's a **viewer, not an editor** — no
 toolbars, no accounts, no uploads. Everything runs locally in your browser.
 
-> Part of a family of viewers. Markdown, data formats (JSON/YAML/XML/CSV),
-> EPUB, and PDF each have their own dedicated viewer, so those file types are
-> intentionally **not** accepted here.
+> Part of the **[File Viewer](https://file-viewer.us/) family** — APK, Audio,
+> Cert, Data, DOCX, EML, ePUB, EXE, HTML, Image, Log, Markdown, PDF, PPTX, PUB,
+> Sheets, and Video each have their own dedicated viewer, so other file types
+> are intentionally **not** accepted here.
 
 🔗 **Live:** <https://html-viewer.us/>
 
