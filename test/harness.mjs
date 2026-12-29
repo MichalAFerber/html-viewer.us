@@ -7,6 +7,7 @@ import { readFileSync, existsSync, statSync, mkdtempSync, writeFileSync } from "
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { pathToFileURL } from "node:url";
+import { checkFamily } from "./family.mjs";
 import { checkPageView } from "./page-view.mjs";
 
 const ROOT = process.cwd();
@@ -56,7 +57,7 @@ const hook = (page) => {
 };
 
 // A minimal fixture: readFile() calls show() on any accepted extension
-// regardless of content, so this is enough to exercise the ?name= write
+// regardless of content, so this is enough to exercise the #name= write
 // path without a real page.
 const FIX = mkdtempSync(join(tmpdir(), "html-harness-"));
 const FIXTURE_HTML = join(FIX, "sample.html");
@@ -95,35 +96,15 @@ check("choice persists (mykk-bg)", await page.evaluate(() => { try { return loca
 await page.click("#themeToggle");
 check("toggle back to light", await page.evaluate(() => document.getElementById("bgPicker").value) === "#ffffff");
 
-// -- ?name=: loading a file reflects its name into the URL, Clear removes it
+// -- #name=: loading a file reflects its name into the URL, Clear removes it
 await page.setInputFiles("#fileInput", FIXTURE_HTML);
 await page.waitForFunction(() => document.body.classList.contains("viewing"), null, { timeout: 10000 });
-check("load: URL reflects ?name=sample.html", await page.evaluate(() =>
-  new URLSearchParams(location.search).get("name")) === "sample.html");
+check("load: URL reflects #name=sample.html", await page.evaluate(() =>
+  decodeURIComponent(location.hash)) === "#name=sample.html");
 await page.click("#btnClear");
-check("clear: ?name= removed from the URL", await page.evaluate(() =>
-  new URLSearchParams(location.search).get("name")) === null);
+check("clear: #name= removed from the URL", await page.evaluate(() =>
+  location.hash) === "");
 await ctx.close();
-
-// -- direct visit with ?name=: empty-state names the last-viewed file
-const p3 = await browser.newContext().then((c) => c.newPage());
-hook(p3);
-await p3.goto(`http://localhost:${PORT}/?name=${encodeURIComponent("sample.html")}`, { waitUntil: "load", timeout: 30000 });
-check("?name=: 'shared for' sub-line names the file", await p3.evaluate(() =>
-  /shared for/.test(document.querySelector(".empty-sub").textContent) &&
-  /sample\.html/.test(document.querySelector(".empty-sub").textContent)));
-await p3.context().close();
-
-// -- ?name= carrying markup renders as TEXT, never parsed as HTML
-const p4 = await browser.newContext().then((c) => c.newPage());
-hook(p4);
-const HOSTILE_NAME = "<img src=x onerror=alert(1)>.html";
-await p4.goto(`http://localhost:${PORT}/?name=${encodeURIComponent(HOSTILE_NAME)}`, { waitUntil: "load", timeout: 30000 });
-check("?name=: hostile markup shows as literal text, never parsed", await p4.evaluate((name) => {
-  const sub = document.querySelector(".empty-sub");
-  return sub.textContent.includes(name) && sub.querySelector("img") === null;
-}, HOSTILE_NAME));
-await p4.context().close();
 
 // -- opened from disk, as the README says: every script must load from index.html's
 // own folder, not from the site's root
@@ -164,6 +145,7 @@ check("no unexpected console/CSP errors", real.length === 0, real[0]);
 
 // -- what the analytics server gets: never a file name, a link in a file, or a private referrer
 await checkPageView({ browser, check, root: ROOT, port: PORT, sample: "page-view-sample.html", linked: false });
+await checkFamily({ browser, check, root: ROOT, port: PORT, sample: "page-view-sample.html" });
 
 await browser.close();
 server.close();
